@@ -308,10 +308,10 @@
     to{background:#be123c;box-shadow:0 0 0 14px rgba(225,29,72,0);}}
 
   /* ══════════ ДВУХКОЛОНОЧНЫЙ LAYOUT ══════════ */
-  .notes-layout{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start;}
-  @media(max-width:1100px){.notes-layout{grid-template-columns:1fr;}}
-  .notes-left{min-width:0;}
-  .notes-right{position:sticky;top:20px;min-width:0;}
+  #tabContentNotes .notes-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+@media(max-width:1100px) { #tabContentNotes .notes-layout { grid-template-columns: 1fr; } }
+#tabContentNotes .notes-left { min-width: 0; }
+#tabContentNotes .notes-right { position: sticky; top: 20px; min-width: 0; }
 
   /* ══════════ НАПОМИНАНИЯ ══════════ */
   .reminder-section{display:flex;flex-direction:column;gap:14px;}
