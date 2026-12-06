@@ -4099,15 +4099,17 @@ const Errors = (() => {
     const subSel = document.getElementById('errSubClass');
     if (!sel || !subSel) return;
 
-    // 1. Показываем ТОЛЬКО корневые классы (где parent_code === 'root')
+    // Теперь фильтр строгий, так как все корневые помечены 'root'
     const roots = allClasses.filter(c => String(c.parent_code).trim() === 'root');
+
+    if (roots.length === 0) {
+      sel.innerHTML = '<option value="">— Нет классов —</option>';
+      return;
+    }
+
     sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
-    
-    // 2. Сбрасываем подклассы
     subSel.innerHTML = '';
     subSel.disabled = true;
-    
-    // 3. Запускаем проверку для первого класса
     onClassChange();
   }
 
