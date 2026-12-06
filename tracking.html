@@ -293,7 +293,12 @@
 
     openModal();
     
-    document.getElementById('trkClassSelect').value = qaCard.errorClass;
+    const classSelect = document.getElementById('trkClassSelect');
+    const qaClass = qaCard.errorClass;
+    if (!Array.from(classSelect.options).some(o => o.value === qaClass)) {
+      classSelect.insertAdjacentHTML('beforeend', `<option value="${qaClass}">${qaCard.className || qaClass}</option>`);
+    }
+    classSelect.value = qaClass;
     document.getElementById('trkErrorDesc').value = qaCard.errorDesc || '';
     document.getElementById('trkCause').value = ''; 
     document.getElementById('trkMeasures').value = '';
