@@ -4082,13 +4082,20 @@ const Errors = (() => {
 
   async function loadClasses(line) {
     try {
-      const params = { token: Auth.getToken() };
-      if (line && line !== 'all') params.line = line; 
-      const data = await API.get('errors_classes', params);
+      const data = await API.get('errors_classes', { token: Auth.getToken() });
+      
+      // ЛОГ 1: Что приходит с сервера?
+      console.log("ОТВЕТ ОТ СЕРВЕРА:", data); 
+      
       allClasses = (data && data.ok && data.classes) || [];
-      fillClassSelect();
+      
+      // ЛОГ 2: Сколько классов сохранили?
+      console.log("СОХРАНЕНО КЛАССОВ:", allClasses.length); 
+      
+      fillClassSelect(); // <-- Вызов отрисовки
       return allClasses;
     } catch (e) {
+      console.error("ОШИБКА В LOADCLASSES:", e);
       allClasses = [];
       return [];
     }
