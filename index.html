@@ -4677,12 +4677,17 @@ const Qa = (() => {
     };
 
     if (reviewResult === 'error') {
-      const classSel = document.getElementById('qaReviewClass');
-      if (!classSel.value) { 
+      const rootClassCode = document.getElementById('qaReviewClass').value;
+      const subClassCode = document.getElementById('qaReviewSubClass').value;
+      
+      const hasSubs = qaAllClasses.some(c => c.parent_code === rootClassCode);
+      if (hasSubs && !subClassCode) {
         if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Сохранить'; }
-        return showToast('Выберите класс ошибки'); 
+        return showToast('Выберите подкласс ошибки'); 
       }
-      payload.classCode = classSel.value;
+      
+      payload.classCode = subClassCode || rootClassCode;
+      
       payload.comment = document.getElementById('qaReviewComment').value.trim();
       payload.lossAmount = Number(document.getElementById('qaReviewLoss').value) || 0;
     }
