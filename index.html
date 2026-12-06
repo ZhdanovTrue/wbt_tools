@@ -4100,7 +4100,7 @@ const Errors = (() => {
     if (!sel || !subSel) return;
 
     // Показываем только корневые классы (у которых нет parent_code)
-    const roots = allClasses.filter(c => !c.parent_code);
+    const roots = allClasses.filter(c => c.parent_code === 'root');
     sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
     
     // Сброс подкласса
@@ -4567,7 +4567,7 @@ const Qa = (() => {
       qaAllClasses = (data && data.ok && data.classes) || [];
       
       const sel = document.getElementById('qaReviewClass');
-      const roots = qaAllClasses.filter(c => !c.parent_code);
+      const roots = qaAllClasses.filter(c => c.parent_code === 'root');
       sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
       
       onQaClassChange();
