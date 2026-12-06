@@ -4106,10 +4106,12 @@ const Errors = (() => {
     const subSel = document.getElementById('errSubClass');
     if (!sel || !subSel) return;
 
-    // Теперь фильтр строгий, так как все корневые помечены 'root'
+    console.log("Errors: Всего классов:", allClasses.length);
     const roots = allClasses.filter(c => String(c.parent_code).trim() === 'root');
+    console.log("Errors: Корневых найдено:", roots.length);
 
     if (roots.length === 0) {
+      console.log("Errors: Корневых нет! Первые 3:", allClasses.slice(0, 3));
       sel.innerHTML = '<option value="">— Нет классов —</option>';
       return;
     }
@@ -4222,14 +4224,24 @@ const Errors = (() => {
   }
 
   function fillClassSelect() {
-    const sel = document.getElementById('errClass');
-    if (!sel) return;
-    sel.innerHTML = classes.map(function(c) {
-      return `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)} · вес ${c.weight}</option>`;
-    }).join('');
-    if (classes.length === 0) {
-      sel.innerHTML = '<option value="">— нет классов —</option>';
+    const sel = document.getElementById('qaReviewClass');
+    const subSel = document.getElementById('qaReviewSubClass');
+    if (!sel || !subSel) return;
+
+    console.log("Qa: Всего классов:", qaAllClasses.length);
+    const roots = qaAllClasses.filter(c => String(c.parent_code).trim() === 'root');
+    console.log("Qa: Корневых найдено:", roots.length);
+
+    if (roots.length === 0) {
+      console.log("Qa: Корневых нет! Первые 3:", qaAllClasses.slice(0, 3));
+      sel.innerHTML = '<option value="">— Нет классов —</option>';
+      return;
     }
+
+    sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
+    subSel.innerHTML = '';
+    subSel.disabled = true;
+    onQaClassChange();
   }
 
   async function reloadCombined() {
