@@ -1357,7 +1357,11 @@
   </div>
   <div>
     <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Класс ошибки</label>
-    <select id="errClass"></select>
+    <select id="errClass" onchange="Errors.onClassChange()"></select>
+  </div>
+  <div>
+    <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Подкласс</label>
+    <select id="errSubClass" disabled></select>
   </div>
   <div>
     <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Сущность (ID)</label>
@@ -1515,10 +1519,14 @@
     </div>
 
     <div id="qaErrorFields" style="display:none;">
-      <div class="form-group">
-        <label>Класс ошибки</label>
-        <select id="qaReviewClass"></select>
-      </div>
+  <div class="form-group">
+    <label>Класс ошибки</label>
+    <select id="qaReviewClass" onchange="Qa.onQaClassChange()"></select>
+  </div>
+  <div class="form-group" id="qaSubClassGroup" style="display:none;">
+    <label>Подкласс</label>
+    <select id="qaReviewSubClass"></select>
+  </div>
       <div class="form-group">
         <label>Комментарий</label>
         <input type="text" id="qaReviewComment" maxlength="400" placeholder="До 400 символов">
@@ -4069,17 +4077,54 @@ const Errors = (() => {
     }
   }
 
+  // Храним все классы для фильтрации
+  let allClasses = []; 
+
   async function loadClasses(line) {
     try {
       const params = { token: Auth.getToken() };
       if (line && line !== 'all') params.line = line; 
       const data = await API.get('errors_classes', params);
-      classes = (data && data.ok && data.classes) || [];
-      return classes;
+      allClasses = (data && data.ok && data.classes) || [];
+      fillClassSelect();
+      return allClasses;
     } catch (e) {
-      console.warn('Errors: loadClasses error', e);
-      classes = [];
+      allClasses = [];
       return [];
+    }
+  }
+
+  function fillClassSelect() {
+    const sel = document.getElementById('errClass');
+    const subSel = document.getElementById('errSubClass');
+    if (!sel || !subSel) return;
+
+    // Показываем только корневые классы (у которых нет parent_code)
+    const roots = allClasses.filter(c => !c.parent_code);
+    sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
+    
+    // Сброс подкласса
+    subSel.innerHTML = '';
+    subSel.disabled = true;
+    onClassChange();
+  }
+
+  function onClassChange() {
+    const sel = document.getElementById('errClass');
+    const subSel = document.getElementById('errSubClass');
+    if (!sel || !subSel) return;
+    
+    const selectedCode = sel.value;
+    // Ищем подклассы для выбранного корневого класса
+    const subs = allClasses.filter(c => c.parent_code === selectedCode);
+    
+    if (subs.length > 0) {
+      subSel.innerHTML = '<option value="">— Выберите подкласс —</option>' + 
+        subs.map(c => `<option value="${c.code}">${c.name} (вес: ${c.weight})</option>`).join('');
+      subSel.disabled = false;
+    } else {
+      subSel.innerHTML = '<option value="">— Нет подклассов —</option>';
+      subSel.disabled = true;
     }
   }
 
@@ -4320,7 +4365,14 @@ const Errors = (() => {
     
     const operatorId = document.getElementById('errOperator').value;
     const supName = document.getElementById('errSupervisor').value;
-    const classCode  = document.getElementById('errClass').value;
+    const rootClassCode = document.getElementById('errClass').value;
+    const subClassCode = document.getElementById('errSubClass').value;
+    
+    const hasSubs = allClasses.some(c => c.parent_code === rootClassCode);
+    if (hasSubs && !subClassCode) {
+      return showToast('Выберите подкласс ошибки');
+    }
+    const classCode = subClassCode || rootClassCode;
     const entityId   = document.getElementById('errEntityId').value.trim();
     const commentEl  = document.getElementById('errComment');
     const lossEl     = document.getElementById('errLossAmount');
@@ -4507,18 +4559,37 @@ const Qa = (() => {
   let reviewSample = null;
   let reviewResult = null;   // 'no_error' | 'error' | null
 
+  let qaAllClasses = [];
+
   async function loadReviewClasses(line) {
     try {
-      const data = await API.get('errors_classes', {
-        token: Auth.getToken(),
-        line: line
-      });
-      reviewClasses = (data && data.ok && data.classes) || [];
-      return reviewClasses;
-    } catch (e) {
-      console.warn('Qa: loadReviewClasses error', e);
-      reviewClasses = [];
-      return [];
+      const data = await API.get('errors_classes', { token: Auth.getToken(), line });
+      qaAllClasses = (data && data.ok && data.classes) || [];
+      
+      const sel = document.getElementById('qaReviewClass');
+      const roots = qaAllClasses.filter(c => !c.parent_code);
+      sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
+      
+      onQaClassChange();
+    } catch (e) {}
+  }
+
+  function onQaClassChange() {
+    const sel = document.getElementById('qaReviewClass');
+    const subSel = document.getElementById('qaReviewSubClass');
+    const group = document.getElementById('qaSubClassGroup');
+    if (!sel || !subSel || !group) return;
+
+    const selectedCode = sel.value;
+    const subs = qaAllClasses.filter(c => c.parent_code === selectedCode);
+    
+    if (subs.length > 0) {
+      group.style.display = '';
+      subSel.innerHTML = '<option value="">— Выберите подкласс —</option>' + 
+        subs.map(c => `<option value="${c.code}">${c.name} (вес: ${c.weight})</option>`).join('');
+    } else {
+      group.style.display = 'none';
+      subSel.innerHTML = '';
     }
   }
 
