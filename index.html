@@ -4099,13 +4099,15 @@ const Errors = (() => {
     const subSel = document.getElementById('errSubClass');
     if (!sel || !subSel) return;
 
-    // Показываем только корневые классы (у которых нет parent_code)
-    const roots = allClasses.filter(c => c.parent_code === 'root');
+    // 1. Показываем ТОЛЬКО корневые классы (где parent_code === 'root')
+    const roots = allClasses.filter(c => String(c.parent_code).trim() === 'root');
     sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
     
-    // Сброс подкласса
+    // 2. Сбрасываем подклассы
     subSel.innerHTML = '';
     subSel.disabled = true;
+    
+    // 3. Запускаем проверку для первого класса
     onClassChange();
   }
 
@@ -4116,7 +4118,7 @@ const Errors = (() => {
     
     const selectedCode = sel.value;
     // Ищем подклассы для выбранного корневого класса
-    const subs = allClasses.filter(c => c.parent_code === selectedCode);
+    const subs = allClasses.filter(c => String(c.parent_code).trim() === String(selectedCode).trim());
     
     if (subs.length > 0) {
       subSel.innerHTML = '<option value="">— Выберите подкласс —</option>' + 
@@ -4567,9 +4569,14 @@ const Qa = (() => {
       qaAllClasses = (data && data.ok && data.classes) || [];
       
       const sel = document.getElementById('qaReviewClass');
-      const roots = qaAllClasses.filter(c => c.parent_code === 'root');
+      const subSel = document.getElementById('qaReviewSubClass');
+      
+      // 1. Показываем ТОЛЬКО корневые классы (где parent_code === 'root')
+      const roots = qaAllClasses.filter(c => String(c.parent_code).trim() === 'root');
       sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
       
+      // 2. Сбрасываем подклассы
+      if (subSel) subSel.innerHTML = '';
       onQaClassChange();
     } catch (e) {}
   }
@@ -4581,7 +4588,8 @@ const Qa = (() => {
     if (!sel || !subSel || !group) return;
 
     const selectedCode = sel.value;
-    const subs = qaAllClasses.filter(c => c.parent_code === selectedCode);
+    // Ищем подклассы для выбранного корневого класса
+    const subs = qaAllClasses.filter(c => String(c.parent_code).trim() === String(selectedCode).trim());
     
     if (subs.length > 0) {
       group.style.display = '';
@@ -4592,7 +4600,7 @@ const Qa = (() => {
       subSel.innerHTML = '';
     }
   }
-
+	
   function fillReviewClassSelect() {
     const sel = document.getElementById('qaReviewClass');
     if (!sel) return;
