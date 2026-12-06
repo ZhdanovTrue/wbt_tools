@@ -4222,26 +4222,6 @@ const Errors = (() => {
     fillClassSelect();
   }
 
-  function fillClassSelect() {
-    const sel = document.getElementById('qaReviewClass');
-    const subSel = document.getElementById('qaReviewSubClass');
-    if (!sel || !subSel) return;
-
-    console.log("Qa: Всего классов:", qaAllClasses.length);
-    const roots = qaAllClasses.filter(c => String(c.parent_code).trim() === 'root');
-    console.log("Qa: Корневых найдено:", roots.length);
-
-    if (roots.length === 0) {
-      sel.innerHTML = '<option value="">— Нет классов —</option>';
-      return;
-    }
-
-    sel.innerHTML = roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('');
-    subSel.innerHTML = '';
-    subSel.disabled = true;
-    onQaClassChange();
-  }
-
   async function reloadCombined() {
     showToast('⏳ Обновление сводки...');
     try {
@@ -4620,19 +4600,6 @@ const Qa = (() => {
     }
   }
 	
-  function fillReviewClassSelect() {
-    const sel = document.getElementById('qaReviewClass');
-    if (!sel) return;
-    const lineLabel = { line1: 'Л1', line2: 'Л2', all: 'Все' };
-    sel.innerHTML = reviewClasses.map(function(c) {
-      const tag = c.line && c.line !== 'all' ? ' · ' + (lineLabel[c.line] || c.line) : '';
-      return `<option value="${escapeHtml(c.code)}">${escapeHtml(c.name)}${tag} · вес ${c.weight}</option>`;
-    }).join('');
-    if (reviewClasses.length === 0) {
-      sel.innerHTML = '<option value="">— нет классов для линии —</option>';
-    }
-  }
-
   async function openReview(sampleId) {
     const sample = samples.find(s => String(s.id) === String(sampleId));
     if (!sample) { showToast('Сэмпл не найден'); return; }
@@ -4658,7 +4625,6 @@ const Qa = (() => {
 
     // Загружаем классы под линию оператора
     await loadReviewClasses(sample.line);
-    fillReviewClassSelect();
 
     document.getElementById('qaReviewModalOverlay').classList.add('show');
   }
