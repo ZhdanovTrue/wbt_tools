@@ -4446,7 +4446,9 @@ const Errors = (() => {
     if (tab === 'samples' && typeof Qa !== 'undefined' && Qa.reload) Qa.reload();
   }
 
-  return { init, reload, reloadCombined, setPeriod, add, switchErrTab, renderDashboardTab, exportCombinedCSV: () => showToast('Экспорт пока не настроен') };
+  return { init, reload, reloadCombined, setPeriod, add, switchErrTab, renderDashboardTab, exportCombinedCSV: () => showToast('Экспорт пока не настроен'), 
+    onClassChange, // <-- ДОБАВИТЬ ВОТ ЭТО
+    loadClasses };
 })();
 window.Errors = Errors;
 
