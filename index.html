@@ -4470,7 +4470,7 @@ function addErrorRow() {
         token: Auth.getToken(),
         operatorId: operatorId,
         supervisorId: supId,
-        classCode: selectedErrors[0].classCode, // Пока отправляем только первую
+        errorsList: selectedErrors, // Отправляем весь массив
         entityId: entityId,
         comment: comment,
         lossAmount: lossAmount
@@ -4808,7 +4808,7 @@ const Qa = (() => {
         return showToast('Добавьте хотя бы одну ошибку');
       }
       
-      payload.classCode = selectedErrors[0].classCode; // Пока только первая для теста
+      payload.errorsList = selectedErrors; // Отправляем весь массив
       payload.comment = document.getElementById('qaReviewComment').value.trim();
       payload.lossAmount = Number(document.getElementById('qaReviewLoss').value) || 0;
     }
