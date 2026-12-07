@@ -1338,52 +1338,63 @@
         </div>
       </div> <!-- КОНЕЦ ТАБ 1 -->
 
-      <!-- ═══════════ ТАБ 2: ВЫБОРКА ═══════════ -->
+      <<!-- ═══════════ ТАБ 2: ВЫБОРКА ═══════════ -->
       <div id="errContentSamples" style="display:none;">
-	<div style="background: var(--bg-card); padding: 20px; border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--line); box-shadow: var(--shadow-card);">
+        <div style="background: var(--bg-card); padding: 20px; border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--line); box-shadow: var(--shadow-card);">
           
           <h3 style="font-size: 16px; color: var(--text); margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
             <i class="fas fa-plus-circle" style="color: var(--lav-500);"></i> Зафиксировать ошибку
           </h3>
           
-          <div class="grid-form" style="grid-template-columns: 1.2fr 1.2fr 1.2fr 1fr 1fr auto; gap: 12px; margin-bottom: 20px;">
-  <div>
-    <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Оператор</label>
-    <select id="errOperator"></select>
-  </div>
-  <div>
-    <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Супервайзер</label>
-    <select id="errSupervisor"></select>
-  </div>
-  <div>
-    <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Класс ошибки</label>
-    <select id="errClass" onchange="Errors.onClassChange()"></select>
-  </div>
-  <div>
-    <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Подкласс</label>
-    <select id="errSubClass" disabled></select>
-  </div>
-  <div>
-    <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Сущность (ID)</label>
-    <input type="text" id="errEntityId" placeholder="Например: 123456">
-  </div>
-  <div>
-    <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Потери, ₽</label>
-    <input type="number" id="errLossAmount" min="0" step="0.01" placeholder="0">
-  </div>
-  <div style="display: flex; align-items: flex-start; padding-top: 20px;">
-    <button class="primary-compact" onclick="Errors.add()" style="width: 100%; justify-content: center;">
-      <i class="fas fa-check"></i> Зафиксировать
-    </button>
-  </div>
-</div>
-<!-- Комментарий оставляем на всю ширину под формой -->
-<div>
+          <!-- ВЕРХНЯЯ СТРОКА: ОПЕРАТОР И СВ -->
+          <div class="grid-form" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Оператор</label>
+              <select id="errOperator"></select>
+            </div>
+            <div>
+              <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Супервайзер</label>
+              <select id="errSupervisor"></select>
+            </div>
+          </div>
+
+          <!-- БЛОК С КЛАССАМИ (ДИНАМИЧЕСКИЙ) -->
+          <div id="errClassContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; padding: 12px; background: var(--bg-soft); border-radius: 8px;">
+            <!-- Первая строка с классом и подклассом будет добавлена через JS -->
+          </div>
+          <div style="margin-bottom: 20px;">
+            <button type="button" class="btn btn-outline" onclick="Errors.addErrorRow()" style="font-size: 12px; padding: 6px 12px;">
+              <i class="fas fa-plus"></i> Добавить ошибку
+            </button>
+          </div>
+
+          <!-- НИЖНЯЯ СТРОКА: СУЩНОСТЬ, ПОТЕРИ, КНОПКА -->
+          <div class="grid-form" style="grid-template-columns: 1fr 1fr auto; gap: 12px; margin-bottom: 12px;">
+            <div>
+              <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Сущность (ID)</label>
+              <input type="text" id="errEntityId" placeholder="Например: 123456">
+            </div>
+            <div>
+              <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Потери, ₽</label>
+              <input type="number" id="errLossAmount" min="0" step="0.01" placeholder="0">
+            </div>
+            <div style="display: flex; align-items: flex-end;">
+              <button class="primary-compact" onclick="Errors.add()" style="width: 100%; justify-content: center; height: 42px;">
+                <i class="fas fa-check"></i> Зафиксировать
+              </button>
+            </div>
+          </div>
+
+          <!-- КОММЕНТАРИЙ -->
+          <div>
             <label style="font-size: 12px; color: var(--text-soft); margin-bottom: 4px; display: block;">Комментарий</label>
             <input type="text" id="errComment" maxlength="400" placeholder="До 400 символов" style="width: 100%;">
             <div class="char-counter" id="errCommentCounter" style="text-align: left; margin-top: 4px;">0 / 400</div>
           </div>
 
+        </div>
+
+        <!-- QA-ВЫБОРКА -->
         <div class="db-card" style="background: var(--bg-soft); border: 1px solid var(--line);" id="qaBlock">
           <h3><i class="fas fa-list-check"></i> QA-выборка на разметку</h3>
           
@@ -1416,7 +1427,6 @@
           </div>
         </div>
       </div> <!-- КОНЕЦ ТАБ 2 -->
-
     </div> <!-- КОНЕЦ ОБЩЕГО БЕЛОГО КОНТЕЙНЕРА -->
   </div>
  
@@ -1519,22 +1529,23 @@
     </div>
 
     <div id="qaErrorFields" style="display:none;">
-  <div class="form-group">
-    <label>Класс ошибки</label>
-    <select id="qaReviewClass" onchange="Qa.onQaClassChange()"></select>
-  </div>
-  <div class="form-group" id="qaSubClassGroup" style="display:none;">
-    <label>Подкласс</label>
-    <select id="qaReviewSubClass"></select>
-  </div>
+      <!-- Контейнер для динамических строк с классами -->
+      <div id="qaErrorContainer" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;"></div>
+      
+      <!-- Кнопка добавления -->
+      <button type="button" class="btn btn-outline" onclick="Qa.addErrorRow()" style="font-size: 12px; padding: 6px 12px; margin-bottom: 15px;">
+        <i class="fas fa-plus"></i> Добавить ошибку
+      </button>
+
+      <!-- Комментарий и потери (общие для разметки) -->
       <div class="form-group">
-        <label>Комментарий</label>
-        <input type="text" id="qaReviewComment" maxlength="400" placeholder="До 400 символов">
+        <label>Комментарий (общий)</label>
+        <input type="text" id="qaReviewComment" maxlength="400">
         <div class="char-counter" id="qaReviewCommentCounter">0 / 400</div>
       </div>
       <div class="form-group">
-        <label>Потери, ₽ (если есть)</label>
-        <input type="number" id="qaReviewLoss" min="0" step="0.01" placeholder="0">
+        <label>Потери, ₽ (общие)</label>
+        <input type="number" id="qaReviewLoss" placeholder="0">
       </div>
     </div>
 
@@ -4121,6 +4132,51 @@ const Errors = (() => {
     onClassChange();
   }
 
+function addErrorRow() {
+    const container = document.getElementById('errClassContainer');
+    if (!container) return;
+    
+    const row = document.createElement('div');
+    row.className = 'error-row';
+    row.style.display = 'flex';
+    row.style.gap = '10px';
+    row.style.alignItems = 'flex-end';
+
+    const roots = allClasses.filter(c => String(c.parent_code).trim() === 'root');
+    row.innerHTML = `
+      <div style="flex: 1;">
+        <select class="err-class-select" onchange="Errors.onDynamicClassChange(this)" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--bg-input); color:var(--text);">
+          ${roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('')}
+        </select>
+      </div>
+      <div style="flex: 1;">
+        <select class="err-subclass-select" disabled style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--bg-input); color:var(--text);"></select>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="this.parentElement.remove()" style="padding: 10px; height: 42px;" title="Удалить">
+        <i class="fas fa-trash"></i>
+      </button>
+    `;
+    container.appendChild(row);
+    onDynamicClassChange(row.querySelector('.err-class-select'));
+  }
+
+  function onDynamicClassChange(classSelect) {
+    const row = classSelect.closest('.error-row');
+    const subSelect = row.querySelector('.err-subclass-select');
+    const selectedCode = classSelect.value;
+    
+    const subs = allClasses.filter(c => String(c.parent_code).trim() === String(selectedCode).trim());
+    
+    if (subs.length > 0) {
+      subSelect.innerHTML = '<option value="">— Выберите подкласс —</option>' + 
+        subs.map(c => `<option value="${c.code}">${c.name} (вес: ${c.weight})</option>`).join('');
+      subSelect.disabled = false;
+    } else {
+      subSelect.innerHTML = '<option value="">— Нет подклассов —</option>';
+      subSelect.disabled = true;
+    }
+  }
+
   function onClassChange() {
     const sel = document.getElementById('errClass');
     const subSel = document.getElementById('errSubClass');
@@ -4159,6 +4215,7 @@ const Errors = (() => {
     fillOperatorSelect(ops);
     
     await reload();
+	addErrorRow();
   }
 
   async function reload() {
@@ -4373,7 +4430,20 @@ const Errors = (() => {
     if (hasSubs && !subClassCode) {
       return showToast('Выберите подкласс ошибки');
     }
-    const classCode = subClassCode || rootClassCode;
+    // Собираем выбранные ошибки
+    const rows = document.querySelectorAll('#errClassContainer .error-row');
+    const selectedErrors = [];
+    for (let row of rows) {
+      const rootCode = row.querySelector('.err-class-select').value;
+      const subCode = row.querySelector('.err-subclass-select').value;
+      const hasSubs = allClasses.some(c => String(c.parent_code).trim() === rootCode);
+      if (hasSubs && !subCode) { showToast('Выберите подкласс для всех классов'); return; }
+      const finalCode = subCode || rootCode;
+      const cls = allClasses.find(c => c.code === finalCode);
+      selectedErrors.push({ classCode: finalCode, weight: cls ? cls.weight : 0 });
+    }
+
+    if (selectedErrors.length === 0) { showToast('Добавьте хотя бы одну ошибку'); return; }
     const entityId   = document.getElementById('errEntityId').value.trim();
     const commentEl  = document.getElementById('errComment');
     const lossEl     = document.getElementById('errLossAmount');
@@ -4400,7 +4470,7 @@ const Errors = (() => {
         token: Auth.getToken(),
         operatorId: operatorId,
         supervisorId: supId,
-        classCode: classCode,
+        classCode: selectedErrors[0].classCode, // Пока отправляем только первую
         entityId: entityId,
         comment: comment,
         lossAmount: lossAmount
@@ -4446,9 +4516,7 @@ const Errors = (() => {
     if (tab === 'samples' && typeof Qa !== 'undefined' && Qa.reload) Qa.reload();
   }
 
-  return { init, reload, reloadCombined, setPeriod, add, switchErrTab, renderDashboardTab, exportCombinedCSV: () => showToast('Экспорт пока не настроен'), 
-    onClassChange, // <-- ДОБАВИТЬ ВОТ ЭТО
-    loadClasses };
+  return { init, reload, reloadCombined, setPeriod, add, switchErrTab, renderDashboardTab, exportCombinedCSV: () => showToast('Экспорт пока не настроен'), onClassChange, loadClasses, addErrorRow, onDynamicClassChange };
 })();
 window.Errors = Errors;
 
@@ -4601,6 +4669,51 @@ const Qa = (() => {
       subSel.innerHTML = '';
     }
   }
+
+  function addErrorRow() {
+    const container = document.getElementById('qaErrorContainer');
+    if (!container) return;
+
+    const row = document.createElement('div');
+    row.className = 'qa-error-row';
+    row.style.display = 'flex';
+    row.style.gap = '10px';
+    row.style.alignItems = 'flex-end';
+
+    const roots = qaAllClasses.filter(c => String(c.parent_code).trim() === 'root');
+    row.innerHTML = `
+      <div style="flex: 1;">
+        <select class="qa-class-select" onchange="Qa.onDynamicClassChange(this)" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--bg-input); color:var(--text);">
+          ${roots.map(c => `<option value="${c.code}">${c.name}</option>`).join('')}
+        </select>
+      </div>
+      <div style="flex: 1;">
+        <select class="qa-subclass-select" disabled style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--bg-input); color:var(--text);"></select>
+      </div>
+      <button type="button" class="btn btn-outline" onclick="this.parentElement.remove()" style="padding: 10px; height: 42px;" title="Удалить">
+        <i class="fas fa-trash"></i>
+      </button>
+    `;
+    container.appendChild(row);
+    onDynamicClassChange(row.querySelector('.qa-class-select'));
+  }
+
+  function onDynamicClassChange(classSelect) {
+    const row = classSelect.closest('.qa-error-row');
+    const subSelect = row.querySelector('.qa-subclass-select');
+    const selectedCode = classSelect.value;
+    
+    const subs = qaAllClasses.filter(c => String(c.parent_code).trim() === String(selectedCode).trim());
+    
+    if (subs.length > 0) {
+      subSelect.innerHTML = '<option value="">— Выберите подкласс —</option>' + 
+        subs.map(c => `<option value="${c.code}">${c.name} (вес: ${c.weight})</option>`).join('');
+      subSelect.disabled = false;
+    } else {
+      subSelect.innerHTML = '<option value="">— Нет подклассов —</option>';
+      subSelect.disabled = true;
+    }
+  }
 	
   async function openReview(sampleId) {
     const sample = samples.find(s => String(s.id) === String(sampleId));
@@ -4627,6 +4740,8 @@ const Qa = (() => {
 
     // Загружаем классы под линию оператора
     await loadReviewClasses(sample.line);
+	document.getElementById('qaErrorContainer').innerHTML = ''; // Очищаем старые строки
+    addErrorRow(); // Добавляем новую
 
     document.getElementById('qaReviewModalOverlay').classList.add('show');
   }
@@ -4672,17 +4787,28 @@ const Qa = (() => {
     };
 
     if (reviewResult === 'error') {
-      const rootClassCode = document.getElementById('qaReviewClass').value;
-      const subClassCode = document.getElementById('qaReviewSubClass').value;
+      const rows = document.querySelectorAll('#qaErrorContainer .qa-error-row');
+      const selectedErrors = [];
       
-      const hasSubs = qaAllClasses.some(c => c.parent_code === rootClassCode);
-      if (hasSubs && !subClassCode) {
+      for (let row of rows) {
+        const rootCode = row.querySelector('.qa-class-select').value;
+        const subCode = row.querySelector('.qa-subclass-select').value;
+        const hasSubs = qaAllClasses.some(c => String(c.parent_code).trim() === rootCode);
+        if (hasSubs && !subCode) { 
+          if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Сохранить'; }
+          return showToast('Выберите подкласс для всех классов'); 
+        }
+        const finalCode = subCode || rootCode;
+        const cls = qaAllClasses.find(c => c.code === finalCode);
+        selectedErrors.push({ classCode: finalCode, weight: cls ? cls.weight : 0 });
+      }
+
+      if (selectedErrors.length === 0) {
         if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Сохранить'; }
-        return showToast('Выберите подкласс ошибки'); 
+        return showToast('Добавьте хотя бы одну ошибку');
       }
       
-      payload.classCode = subClassCode || rootClassCode;
-      
+      payload.classCode = selectedErrors[0].classCode; // Пока только первая для теста
       payload.comment = document.getElementById('qaReviewComment').value.trim();
       payload.lossAmount = Number(document.getElementById('qaReviewLoss').value) || 0;
     }
@@ -4716,7 +4842,7 @@ const Qa = (() => {
     reload();
   }
 
-  return { init, reload, setFilter, openReview, closeReviewModal, setReviewResult, submitReview };
+  return { init, reload, setFilter, openReview, closeReviewModal, setReviewResult, submitReview, addErrorRow, onDynamicClassChange };
 })();
 
 /* ══════════════════════════════════════════════
