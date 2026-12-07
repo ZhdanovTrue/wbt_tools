@@ -4423,13 +4423,6 @@ function addErrorRow() {
     
     const operatorId = document.getElementById('errOperator').value;
     const supName = document.getElementById('errSupervisor').value;
-    const rootClassCode = document.getElementById('errClass').value;
-    const subClassCode = document.getElementById('errSubClass').value;
-    
-    const hasSubs = allClasses.some(c => c.parent_code === rootClassCode);
-    if (hasSubs && !subClassCode) {
-      return showToast('Выберите подкласс ошибки');
-    }
     // Собираем выбранные ошибки
     const rows = document.querySelectorAll('#errClassContainer .error-row');
     const selectedErrors = [];
@@ -4458,7 +4451,6 @@ function addErrorRow() {
     }
     if (!operatorId) { showToast('Выберите оператора'); return; }
     if (!supName) { showToast('Выберите супервайзера'); return; }
-    if (!classCode)  { showToast('Выберите класс ошибки'); return; }
 
     const sup = operatorsCache.find(o => String(o.supervisor).trim() === supName && o.line === 'sv') || operatorsCache.find(o => o.name === supName);
     const supId = sup ? sup.id : 'sv_unknown';
